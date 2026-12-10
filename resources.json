@@ -1,6 +1,15 @@
 {
   "resources": [
     {
+      "type": "newsletter",
+      "title": "🧣 The Pond #14: Chart checks, maps and a winter break",
+      "alt": "The Pond #14: Chart checks, maps and a winter break",
+      "description": "Also: old guidebooks as data, and testing the tools you use.",
+      "url": "newsletters/the-pond-14-chart-checks-maps-and-a-winter-break.html",
+      "date": "2026-12-10",
+      "thumb": "img/frosches/frog_fireplace.png"
+    },
+    {
       "type": "blog",
       "title": "Is this AI tool good enough?",
       "alt": "Is this AI tool good enough?",
