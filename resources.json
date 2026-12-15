@@ -2,8 +2,8 @@
   "resources": [
     {
       "type": "blog",
-      "title": "AI tools: extract data from PDFs with Frisket",
-      "alt": "AI tools: extract data from PDFs with Frisket",
+      "title": "Extract data from PDFs with Frisket",
+      "alt": "Extract data from PDFs with Frisket",
       "description": "Use Frisket to turn scanned permits into spreadsheet rows: split a PDF, extract the fields you need, and check the results against the original forms.",
       "url": "blog/extract-data-from-pdfs-with-frisket.html",
       "date": "2026-12-15",
