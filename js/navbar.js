@@ -9,6 +9,7 @@
 
     var socialLinks = [
         ['@datafrosch.bsky.social',   'https://bsky.app/profile/datafrosch.bsky.social'],
+        ['Data Frosch on LinkedIn',    'https://www.linkedin.com/company/datafrosch/'],
         ['@datafrosch@mastodon.social', 'https://mastodon.social/@datafrosch'],
     ];
 

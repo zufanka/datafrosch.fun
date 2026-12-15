@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00.099 --> 00:02.240
+And so you can pick the kind of data
+that comes back.
+
+00:02.260 --> 00:06.700
+We'll do boolean for that one.
+I think all the rest are going to be text.
+
+00:10.020 --> 00:11.930
+And then we just say, “Hey, run it.”
+
+00:11.940 --> 00:15.420
+It's going to send our PDF off
+to Sonnet.
+
+00:15.430 --> 00:21.000
+It's going to ask for all of these things
+and then it will come back with brand new columns.

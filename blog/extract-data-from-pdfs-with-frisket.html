@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Use Frisket to turn scanned permits into spreadsheet rows: split a PDF, extract the fields you need, and check the results against the original forms.">
+    <meta name="keywords" content="Frisket, PDF extraction, scanned documents, data journalism">
+    <meta name="author" content="Ada Homolova">
+    <link rel="canonical" href="https://datafrosch.fun/blog/extract-data-from-pdfs-with-frisket.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://datafrosch.fun/blog/extract-data-from-pdfs-with-frisket.html">
+    <meta property="og:title" content="AI tools: extract data from PDFs with Frisket | Data Frosch">
+    <meta property="og:description" content="Use Frisket to turn scanned permits into spreadsheet rows: split a PDF, extract the fields you need, and check the results against the original forms.">
+    <meta property="og:image" content="https://datafrosch.fun/blog/media/frisket/cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="670">
+    <meta property="og:image:alt" content="A robot sorts papers under an investigation board with a photo of Jonathan Soma.">
+    <meta property="og:site_name" content="Data Frosch">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:author" content="Ada Homolova">
+    <meta property="article:published_time" content="2026-12-15">
+    <meta property="article:section" content="Data Journalism">
+    <meta property="article:tag" content="AI Tools">
+    <meta property="article:tag" content="PDF Extraction">
+    <meta property="article:tag" content="Data Journalism">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://datafrosch.fun/blog/extract-data-from-pdfs-with-frisket.html">
+    <meta name="twitter:title" content="AI tools: extract data from PDFs with Frisket | Data Frosch">
+    <meta name="twitter:description" content="Use Frisket to turn scanned permits into spreadsheet rows: split a PDF, extract the fields you need, and check the results against the original forms.">
+    <meta name="twitter:image" content="https://datafrosch.fun/blog/media/frisket/cover.jpg">
+    <meta name="twitter:image:alt" content="A robot sorts papers under an investigation board with a photo of Jonathan Soma.">
+
+    <title>AI tools: extract data from PDFs with Frisket | Data Frosch</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pond.css?v=ba90763a902c">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="4b20fe04-a75e-40ca-bcd7-aea5d282623c"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "AI tools: extract data from PDFs with Frisket",
+        "description": "Use Frisket to turn scanned permits into spreadsheet rows: split a PDF, extract the fields you need, and check the results against the original forms.",
+        "image": "https://datafrosch.fun/blog/media/frisket/cover.jpg",
+        "datePublished": "2026-12-15",
+        "dateModified": "2026-12-15",
+        "author": {
+            "@type": "Person",
+            "name": "Ada Homolova"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Data Frosch",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://datafrosch.fun/img/logo.png"
+            }
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://datafrosch.fun/blog/extract-data-from-pdfs-with-frisket.html"
+        },
+        "keywords": [
+            "Frisket",
+            "PDF extraction",
+            "scanned documents",
+            "data journalism"
+        ],
+        "articleSection": "Data Journalism"
+    }
+    </script>
+    <link rel="alternate" type="application/rss+xml" title="Data Frosch Blog" href="https://datafrosch.fun/blog/feed.xml">
+    <link rel="me" href="https://datasci.social/@adahomolova">
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="header">
+        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+            <a href="/index.html">
+            <div class="flex items-center">
+                <div class="logo-container mr-3">
+                    <img src="../img/logo.png" alt="Data Frosch logo - frog mascot for data journalism training">
+                </div>
+                <div class="text-right">
+                    <div class="text-xl md:text-3xl font-bold">Data Frosch</div>
+                    <p id="changing-text" class="text-xs sm:text-sm opacity-75"></p>
+                </div>
+            </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar sticky top-0 z-50">
+        <div class="container mx-auto px-1 sm:px-2">
+            <div class="flex py-2 sm:py-3"></div>
+        </div>
+    </nav>
+    <script src="../js/navbar.js"></script>
+
+    <!-- Blog Content Section -->
+    <section class="py-10 md:py-16 bg-white relative">
+        <div class="lily-pad lily-pad-1"></div>
+        <div class="lily-pad lily-pad-2"></div>
+
+        <div class="container mx-auto px-4">
+            <article class="max-w-3xl mx-auto">
+                <h1 class="text-3xl md:text-4xl font-bold mb-3">
+                    AI tools: extract data from PDFs with Frisket
+                </h1>
+                <p class="text-sm text-gray-500 mb-8">by Ada Homolova &middot; <time datetime="2026-12-15">December 15, 2026</time></p>
+
+                <figure class="mb-8">
+                    <img src="media/frisket/cover.jpg" width="1200" height="670" alt="A robot sorts papers under an investigation board with a photo of Jonathan Soma." class="rounded-lg w-full" loading="eager">
+                </figure>
+
+                <div class="prose prose-lg max-w-none">
+
+                    <p class="text-base md:text-lg mb-6">Who put a giant inflatable chicken near the White House? Looking for an answer in official documents can turn into a researcher’s nightmare. Take this FOIA response: one 51-page PDF with several permit applications and handwritten forms.</p>
+                    <p class="text-base md:text-lg mb-6">In <a class="text-green-700 hover:underline" href="https://youtu.be/NNnve1ocZ2I">Pondcast #13</a>, Jonathan Soma used <a class="text-green-700 hover:underline" href="https://frisket.dev/">Frisket</a>, a tool for turning just about anything into a spreadsheet, to turn that pile of paperwork into … you guessed it: a spreadsheet.</p>
+                    <p class="text-base md:text-lg mb-6">Got a similar pile of documents lying around? Grab them, download <a class="text-green-700 hover:underline" href="https://frisket.dev/">Frisket</a> and let’s make them into data.</p>
+                    <h2 class="text-2xl font-bold mb-4 mt-10" id="split-the-pdf">Split the PDF</h2>
+                    <p class="text-base md:text-lg mb-6">We want one row per application. To <a class="text-green-700 hover:underline" href="https://frisket.dev/docs/workflows/import-pdf-packets/">split the PDF</a>, mark the first page of each application. Frisket keeps everything up to the next start together.</p>
+                    <figure class="mb-6">
+                    <video class="block rounded-lg" controls playsinline preload="none" width="814" height="526" style="width:100%;height:auto" poster="media/frisket/split-permits.webp" aria-label="Marking the first page of a new permit application in Frisket">
+                    <source src="media/frisket/split-permits.mp4" type="video/mp4">
+                    <track kind="captions" src="media/frisket/split-permits.vtt" srclang="en" label="English">
+                    </video>
+                    <figcaption class="text-sm text-gray-500 mt-2">
+                    <a class="text-green-700 hover:underline" href="https://youtu.be/NNnve1ocZ2I?t=448">YouTube at 7:28</a>
+                    </figcaption>
+                    </figure>
+                    <h2 class="text-2xl font-bold mb-4 mt-10" id="pick-your-columns">Pick your columns</h2>
+                    <p class="text-base md:text-lg mb-6">We can now move on to extracting data. In <strong>Extract Fields</strong>, describe what belongs in each column. “Date” could mean when someone applied or when the event took place. Ask for the date on the application, and say to leave it blank if it’s missing or unreadable.</p>
+                    <p class="text-base md:text-lg mb-6">This step may send your PDF to a third-party service. If the records are sensitive, <a class="text-green-700 hover:underline" href="https://frisket.dev/docs/understand/engines/">check where the model runs</a> before running the extraction.</p>
+                    <figure class="mb-6">
+                    <video class="block rounded-lg" controls playsinline preload="none" width="946" height="592" style="width:100%;height:auto" poster="media/frisket/extract-fields.webp" aria-label="Setting a yes-or-no field and running the extraction in Frisket">
+                    <source src="media/frisket/extract-fields.mp4" type="video/mp4">
+                    <track kind="captions" src="media/frisket/extract-fields.vtt" srclang="en" label="English">
+                    </video>
+                    <figcaption class="text-sm text-gray-500 mt-2">
+                    <a class="text-green-700 hover:underline" href="https://youtu.be/NNnve1ocZ2I?t=770">YouTube at 12:50</a>
+                    </figcaption>
+                    </figure>
+                    <h2 class="text-2xl font-bold mb-4 mt-10" id="check-what-came-back">Check what came back</h2>
+                    <p class="text-base md:text-lg mb-6">How do we know that the extracted data are correct? Well, we don’t. After extraction, use <a class="text-green-700 hover:underline" href="https://frisket.dev/docs/workflows/review-run/"><strong>Review</strong></a> to compare the values with the original form.</p>
+                    <figure class="mb-6">
+                    <video class="block rounded-lg" controls playsinline preload="none" width="1100" height="620" style="width:100%;height:auto" poster="media/frisket/review-fields.webp" aria-label="Accepting and rejecting individual extracted fields in Frisket">
+                    <source src="media/frisket/review-fields.mp4" type="video/mp4">
+                    <track kind="captions" src="media/frisket/review-fields.vtt" srclang="en" label="English">
+                    </video>
+                    <figcaption class="text-sm text-gray-500 mt-2">
+                    <a class="text-green-700 hover:underline" href="https://youtu.be/NNnve1ocZ2I?t=879">YouTube at 14:39</a>
+                    </figcaption>
+                    </figure>
+                    <p class="text-base md:text-lg mb-6">With five permits, check all five. With 500, start with a small batch to spot errors that keep coming up.</p>
+                    <p class="text-base md:text-lg mb-6">We also wrote about testing AI tools in <a class="text-green-700 hover:underline" href="https://datafrosch.fun/blog/is-this-ai-tool-good-enough.html">Is this AI tool good enough?</a></p>
+                    <p class="text-base md:text-lg mb-6">Did you like Frisket? Watch what else Frisket can do in the video below:</p>
+                    <iframe class="rounded-lg mb-2" src="https://www.youtube-nocookie.com/embed/NNnve1ocZ2I" title="Pondcast #13: Frisket with Jonathan Soma" width="560" height="315" style="display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen>
+                    </iframe>
+                    <p class="text-base md:text-lg mb-6"><a class="text-green-700 hover:underline" href="https://youtu.be/NNnve1ocZ2I">Open the full episode on YouTube</a></p>
+                    <hr class="my-8">
+                    <p class="text-base md:text-lg mb-6">🐸 Any stubborn PDFs you need help with? Bring them to <a class="text-green-700 hover:underline" href="https://discord.com/invite/FQe2UQxE5D">The Pond</a>.</p>
+
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Newsletter signup: the same inline Pond form as the homepage and
+         pond.html. pond-subscribe.js submits to Ada's subscribe API (The
+         Pond only). The controls stay hidden until the script initializes;
+         the noscript note carries the fallback link. -->
+    <section id="newsletter" class="pond-signup" aria-labelledby="newsletter-title" aria-describedby="newsletter-desc">
+        <div class="max-w-2xl mx-auto text-center mb-5">
+            <h2 id="newsletter-title" class="text-2xl md:text-3xl font-bold mb-3">The Pond newsletter</h2>
+            <p id="newsletter-desc" class="text-base md:text-lg">Data journalism tips, useful links, and free online sessions.</p>
+        </div>
+        <form id="pond-subscribe-form" class="pond-subscribe" novalidate>
+            <div class="pond-honeypot" aria-hidden="true">
+                <label for="pond-website">Website (leave empty)</label>
+                <input id="pond-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="pond-email-label" for="pond-email">Email address</label>
+            <div class="pond-subscribe-row" id="pond-subscribe-row" hidden>
+                <input id="pond-email" type="email" name="email" required placeholder="your@email.com" autocomplete="email" aria-describedby="pond-subscribe-note pond-subscribe-status" />
+                <button type="submit" class="cta-button pond-subscribe-button">Subscribe to The Pond</button>
+            </div>
+            <p id="pond-subscribe-note" class="pond-subscribe-note" hidden>
+                Free, once a month + event reminders. <a href="../privacy-policy.html#newsletter-privacy">Privacy</a>
+            </p>
+            <p id="pond-subscribe-status" class="pond-subscribe-status" role="status" aria-live="polite"></p>
+            <noscript>
+                <p class="pond-subscribe-noscript">
+                    The quick form needs JavaScript. To subscribe, open
+                    <a href="https://homolova.sk/newsletter" target="_blank" rel="noopener">homolova.sk/newsletter</a>
+                    &mdash; that page needs JavaScript too, and it preselects both of Ada&rsquo;s newsletters, so untick &ldquo;Hi! It&rsquo;s Ada&rdquo; if you only want The Pond.
+                </p>
+            </noscript>
+        </form>
+        <p class="text-center text-sm mt-4"><a class="text-green-700 hover:underline" href="../newsletters/the-pond-14-chart-checks-maps-and-a-winter-break.html">Read the latest issue</a></p>
+    </section>
+
+    <!-- Related resources -->
+    <section class="py-10 md:py-16 bg-white relative">
+        <div class="lily-pad lily-pad-2"></div>
+
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-center">Fresh from The Pond</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+
+                <!-- related-grid count="3" -->
+                <a href="../newsletters/the-pond-14-chart-checks-maps-and-a-winter-break.html" class="course-card auto-thumb block bg-white rounded-lg shadow-md overflow-hidden" data-thumb="../img/frosches/frog_fireplace.png">
+                    <div class="video-container">
+                        <img data-thumb-target alt="The Pond #14: Chart checks, maps and a winter break" class="w-full h-full object-cover" loading="lazy" />
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="guide-badge">Newsletter</span>
+                            <span class="text-xs text-gray-500">Dec 10, 2026</span>
+                        </div>
+                        <h3 class="font-bold text-base md:text-lg mb-2">🧣 The Pond #14: Chart checks, maps and a winter break</h3>
+                        <p class="opacity-75 text-xs md:text-sm">Also: old guidebooks as data, and testing the tools you use.</p>
+                    </div>
+                </a>
+                <a href="../events/mining-analogue-data.html" class="course-card auto-thumb block bg-white rounded-lg shadow-md overflow-hidden" data-thumb="https://img.youtube.com/vi/djX76Ig-g1g/maxresdefault.jpg">
+                    <div class="video-container">
+                        <img data-thumb-target alt="Pondcast #12: Mining analogue data (with Constanze Bayer)" class="w-full h-full object-cover" loading="lazy" />
+                        <div class="play-button">
+                            <div class="w-12 h-12 bg-white bg-opacity-80 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm3.33 10.33l-4.73 2.83a.33.33 0 0 1-.5-.29V7.13a.33.33 0 0 1 .5-.29l4.73 2.83a.33.33 0 0 1 0 .58z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="guide-badge">Video</span>
+                            <span class="text-xs text-gray-500">Nov 18, 2026</span>
+                        </div>
+                        <h3 class="font-bold text-base md:text-lg mb-2">Pondcast #12: Mining analogue data (with Constanze Bayer)</h3>
+                        <p class="opacity-75 text-xs md:text-sm">Constanze Bayer shows how old guide books and other analog materials became a data treasure trove in her story on the industrialization of ski resorts.</p>
+                    </div>
+                </a>
+                <a href="../guides/tidy-data.html" class="course-card auto-thumb block bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="video-container">
+                        <img data-thumb-target alt="Tidy Data" class="w-full h-full object-cover" loading="lazy" />
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="guide-badge">Guide</span>
+                            <span class="text-xs text-gray-500">Mar 31, 2026</span>
+                        </div>
+                        <h3 class="font-bold text-base md:text-lg mb-2">Tidy Data</h3>
+                        <p class="opacity-75 text-xs md:text-sm">What tidy data is, the most common ways spreadsheets go wrong, and a checklist to confirm your data is analysis-ready.</p>
+                    </div>
+                </a>
+                <!-- /related-grid -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-6 md:py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center md:flex-row md:justify-between md:items-start">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start">
+                        <div class="logo-container mr-3" style="width: 40px; height: 40px;">
+                            <img src="../img/logo.png" alt="Data Frosch logo">
+                        </div>
+                        <div>
+                            <h3 class="text-base md:text-lg font-bold text-white">Data Frosch</h3>
+                            <p class="text-xs text-gray-300">datafrosch.fun</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-5 md:gap-8 mb-6 md:mb-0 text-center md:text-left">
+                    <div>
+                        <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Quick Links</h4>
+                        <ul class="space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li><a href="../index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                            <li><a href="../index.html#about" class="text-gray-400 hover:text-white">About</a></li>
+                            <li><a href="../index.html#mentoring" class="text-gray-400 hover:text-white">Mentoring</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Resources</h4>
+                        <ul class="space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li><a href="index.html" class="text-gray-400 hover:text-white">Blog</a></li>
+                            <li><a href="../guides/index.html" class="text-gray-400 hover:text-white">Guides</a></li>
+                            <li><a href="https://www.youtube.com/@datafrosch" class="text-gray-400 hover:text-white">YouTube</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Contact</h4>
+                        <ul class="space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li><a href="mailto:ada@datafrosch.fun" class="text-gray-400 hover:text-white">Email</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-gray-700 text-center text-xs md:text-sm text-gray-400">
+                <p>CC BY-SA 4.0</p>
+                <p class="mt-2">Made with 💚 and 🐸</p>
+                <p class="mt-3"><a href="https://kagi.com/smallweb" target="_blank" rel="noopener"><img src="../img/small-web-badge.png" alt="Small Web" width="88" height="31" loading="lazy" class="inline-block"></a></p>
+            </div>
+        </div>
+    </footer>
+
+<script src="../js/taglines.js"></script>
+    <script src="../js/thumbs.js"></script>
+<script src="../js/pond-subscribe.js?v=9ce962ff9f8e"></script>
+</body>
+</html>
