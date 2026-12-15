@@ -5,7 +5,6 @@ Allow: /
 # Disallow specific directories
 Disallow: /inprogress/
 Disallow: /slides/plugin/
-Disallow: /scraping-intro/
 
 # Sitemap location
 Sitemap: https://datafrosch.fun/sitemap.xml

@@ -2,39 +2,28 @@
 
 var EVENTS = {
   upcoming: [
-    {
-      date: "2026-11-18",
-      time: "14:30 CET",
-      title: "Mining analogue data",
-      desc: "Constanze Bayer shows how old guide books and other analog materials became a data treasure trove in her story on the industrialization of ski resorts.",
-      image: "img/pondcast-thumbnails-events/12-mining-analogue-data.jpg",
-      link: "https://discord.com/events/1406642598646513858/1555218462748708985",
-      meet: "https://meet.google.com/fta-krxb-xxo",
-      url: "events/mining-analogue-data.html",
-      start: "2026-11-18T14:30:00+01:00",
-      end: "2026-11-18T15:30:00+01:00",
-      uid: "bd0645f9-9087-59f4-9b0a-df7c3a7e274c",
-      sequence: "0",
-      ics_updated: "20261118T133000Z"
-    },
-    {
-      date: "2026-11-24",
-      time: "15:00 CET",
-      title: "Frisket: an AI-powered spreadsheet for investigations",
-      desc: "Jonathan Soma introduces Frisket, an open-source, AI-powered spreadsheet for investigative reporting to search, sort, classify and cross-reference your way through a mountain of messy documents.",
-      image: "img/pondcast-thumbnails-events/13-frisket.jpg",
-      link: "https://discord.com/events/1406642598646513858/1564979885540253766",
-      meet: "https://meet.google.com/evq-jfrb-wmc",
-      url: "events/frisket-ai-spreadsheet.html",
-      start: "2026-11-24T15:00:00+01:00",
-      end: "2026-11-24T16:00:00+01:00",
-      uid: "143519bb-fceb-5147-a23d-60d74dcedc00",
-      sequence: "0",
-      ics_updated: "20261124T140000Z"
-    },
   ],
 
   past: [
+    {
+      date: "2026-11-24",
+      title: "Frisket: an AI-powered spreadsheet for investigations",
+      desc: "Jonathan Soma introduces Frisket, an open-source, AI-powered spreadsheet for investigative reporting to search, sort, classify and cross-reference your way through a mountain of messy documents.",
+      image: "img/pondcast-thumbnails-events/13-frisket.jpg",
+      url: "events/frisket-ai-spreadsheet.html",
+      start: "2026-11-24T15:00:00+01:00",
+      end: "2026-11-24T16:00:00+01:00"
+    },
+    {
+      date: "2026-11-18",
+      title: "Mining analogue data",
+      desc: "Constanze Bayer shows how old guide books and other analog materials became a data treasure trove in her story on the industrialization of ski resorts.",
+      youtube: "https://youtu.be/djX76Ig-g1g",
+      image: "img/pondcast-thumbnails-events/12-mining-analogue-data.jpg",
+      url: "events/mining-analogue-data.html",
+      start: "2026-11-18T14:30:00+01:00",
+      end: "2026-11-18T15:30:00+01:00"
+    },
     {
       date: "2026-10-27",
       title: "It's all a harness, baby",

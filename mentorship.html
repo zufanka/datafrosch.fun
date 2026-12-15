@@ -3,481 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="1-on-1 Data Storytelling mentorship for journalists and data professionals. Transform complex data into compelling narratives with personalized guidance.">
-    <meta name="keywords" content="data storytelling mentorship, journalism training, data analysis, data visualization, Python training">
+    <meta name="description" content="One-to-one data journalism mentoring with Ada Homolova and Jonathan Stoneman. Get started with data or build an AI workflow for your reporting.">
     <link rel="canonical" href="https://datafrosch.fun/mentorship.html">
-
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://datafrosch.fun/mentorship.html">
     <meta property="og:title" content="Data Journalism Mentorship | Data Frosch">
-    <meta property="og:description" content="1-on-1 mentorship for journalists & data professionals. Book the sessions you need, scheduled around your time and the pace of your project.">
+    <meta property="og:description" content="One-to-one data journalism mentoring with Ada Homolova and Jonathan Stoneman, built around your work.">
     <meta property="og:image" content="https://datafrosch.fun/img/computeringfrogs.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
     <meta property="og:image:alt" content="Data Frosch - Data Storytelling Mentorship">
-    <meta property="og:sited_name" content="Data Frosch">
+    <meta property="og:site_name" content="Data Frosch">
     <meta property="og:locale" content="en_US">
-
     <title>Data Journalism Mentorship | Data Frosch</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20260609">
-
-    <!-- Modern PNG favicon -->
+    <style>
+        #author, #overview, #info, #enquiry, #testimonials { scroll-margin-top: 5rem; }
+        .hero { background-color: #4a6630; }
+        .mentorship-button { background: #3d572d; color: white; box-shadow: none; }
+        .mentorship-button:hover { background: #304523; transform: none; }
+        .mentorship-button:focus-visible, #mentoring-enquiry :focus-visible { outline: 3px solid #304523; outline-offset: 3px; }
+        .hero .mentorship-button { background: white; color: #304523; }
+        .hero .mentorship-button:hover { background: #e7f2e3; }
+        .hero a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+        .enquiry-field { width: 100%; padding: .65rem .75rem; border: 1px solid #6b7280; border-radius: .5rem; background: white; }
+        .mentor-portrait { width: 8rem; height: 8rem; object-fit: cover; object-position: center top; }
+    </style>
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-
     <script defer src="https://cloud.umami.is/script.js" data-website-id="4b20fe04-a75e-40ca-bcd7-aea5d282623c"></script>
     <link rel="me" href="https://datasci.social/@adahomolova">
 </head>
 <body>
-    <!-- Header with Logo -->
     <header class="header">
-        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
-            <a href="/index.html">
-            <div class="flex items-center">
-                <div class="logo-container mr-3">
-                    <img src="img/logo.png" alt="Data Frosch logo - frog mascot for data journalism training">
-                </div>
-                <div>
-                    <h1 class="text-xl md:text-3xl font-bold">Data Frosch</h1>
-                    <p class="text-xs sm:text-sm opacity-75">Mentorship Program</p>
-                </div>
-            </div>
+        <div class="container mx-auto px-4 py-2">
+            <a href="/index.html" class="inline-flex items-center">
+                <div class="logo-container mr-3"><img src="img/logo.png" alt=""></div>
+                <span class="text-xl md:text-3xl font-bold">Data Frosch</span>
             </a>
         </div>
     </header>
-    
-    <!-- Navigation -->
-    <nav class="navbar sticky top-0 z-50">
-        <div class="container mx-auto px-1 sm:px-2">
-            <div class="flex py-2 sm:py-3"></div>
-        </div>
+    <nav class="navbar sticky top-0 z-50" aria-label="Main">
+        <div class="container mx-auto px-1 sm:px-2"><div class="flex py-2 sm:py-3"></div></div>
     </nav>
     <script src="js/navbar.js"></script>
-    
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6">Data Journalism Mentorship</h2>
-            <p class="text-base md:text-xl max-w-2xl mx-auto mb-6 md:mb-8 opacity-90">
-                Learn to find and tell stories with data — 1-on-1, built around a real project of yours, at your own pace.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="mailto:ada@datafrosch.fun" class="cta-button bounce-hover">Get in touch</a>
-                <a href="#info" class="inline-block bg-white font-bold px-6 py-3 rounded-full hover:bg-gray-100 transition" style="color: var(--primary-color)">See the bundles</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Is This For You Section -->
-    <section id="who" class="py-12 md:py-16 relative">
-        <div class="lily-pad lily-pad-1"></div>
-        <div class="lily-pad lily-pad-3"></div>
-
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 text-center">
-                <span class="section-title">Is this for you?</span>
-            </h2>
-
-            <div class="max-w-3xl mx-auto text-center">
-                <div class="space-y-4 md:space-y-5 mb-8">
-                    <p class="text-xl md:text-2xl font-bold" style="color: var(--primary-color)">Do you find it hard to see the story in the data?</p>
-                    <p class="text-xl md:text-2xl font-bold" style="color: var(--primary-color)">Need help to find, analyse, or visualize it?</p>
-                    <p class="text-xl md:text-2xl font-bold" style="color: var(--primary-color)">Want to master AI, code, scraping, and data analysis?</p>
-                </div>
-                <p class="text-base md:text-lg">
-                    Then you're in the right pond. This is for <b>journalists, editors, researchers, analysts, designers</b> — anyone who wants to tell compelling stories with data.
+    <main>
+        <section class="hero">
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Data journalism mentoring</h1>
+                <p class="text-base md:text-xl max-w-2xl mx-auto mb-6 md:mb-8">
+                    One-to-one sessions with Ada Homolova and Jonathan Stoneman. Get started with data or build an AI workflow around a reporting project.
                 </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section id="overview" class="py-10 md:py-16 bg-white relative">
-        <div class="lily-pad lily-pad-1"></div>
-        <div class="lily-pad lily-pad-2"></div>
-
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 text-center">
-                <span class="section-title">What you get</span>
-            </h2>
-
-            <div class="max-w-3xl mx-auto text-center mb-12">
-                <p class="text-base md:text-lg">
-                    Book a single session to unblock a specific problem, or several to go deeper.
-                    Either way, we work on what you bring and build exactly the skills you need.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <div class="course-card static-card text-center">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">Booked around you</h3>
-                    </div>
-                    <div class="p-4 md:p-6">
-                        <p class="text-sm md:text-base">
-                            Online 1-on-1 sessions at your own pace — as few or as many as you need. Quick questions answered via Discord in between.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="course-card static-card text-center">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">Tailored to you</h3>
-                    </div>
-                    <div class="p-4 md:p-6">
-                        <p class="text-sm md:text-base">
-                            We work on your data, your questions, your goals — and you pick the topics, from scraping to visualization.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="course-card static-card text-center">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">The Pond community</h3>
-                    </div>
-                    <div class="p-4 md:p-6">
-                        <p class="text-sm md:text-base">
-                            Join our Discord for extra resources, peer feedback, and networking with other data folk — plus <a href="https://datafrosch.fun/pond.html#upcoming" style="color: var(--primary-color); text-decoration: underline;">community events</a>.
-                        </p>
-                    </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#enquiry" class="cta-button mentorship-button">Ask about mentoring</a>
+                    <a href="#info" class="inline-block border border-white font-bold px-6 py-3 rounded-full hover:underline">See session prices</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Topics Section -->
-    <section id="topics" class="py-10 md:py-16 relative">
-        <div class="lily-pad lily-pad-2"></div>
-        <div class="lily-pad lily-pad-3"></div>
-
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-center">
-                <span class="section-title">What we can cover</span>
-            </h2>
-
-            <p class="max-w-2xl mx-auto text-center text-base md:text-lg mb-8">
-                Pick what's useful for your project — a few ideas:
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
-                <span class="topic-chip">Finding the right data</span>
-                <span class="topic-chip">Freedom of information requests</span>
-                <span class="topic-chip">Web scraping</span>
-                <span class="topic-chip">Building your own datasets</span>
-                <span class="topic-chip">Cleaning messy data</span>
-                <span class="topic-chip">Excel</span>
-                <span class="topic-chip">AI</span>
-                <span class="topic-chip">Language Models</span>
-                <span class="topic-chip">Local agents</span>
-                <span class="topic-chip">Coding</span>
-                <span class="topic-chip">Finding stories in numbers</span>
-                <span class="topic-chip">Data investigations</span>
-                <span class="topic-chip">Clear data visualization</span>
-                <span class="topic-chip">Choosing the right chart</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Session Video Section -->
-    <section id="session-video" class="py-10 md:py-16 relative">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 text-center">
-                <span class="section-title">See a mentoring session</span>
-            </h2>
-
-            <div class="max-w-3xl mx-auto text-center">
-                <div id="mentorship-video-frame" class="video-container rounded-lg shadow-md">
-                    <iframe src="https://www.youtube-nocookie.com/embed/lU49a7XbxFA"
-                        title="Mentoring session: exploring a dataset that mixes people and companies"
-                        class="absolute inset-0 w-full h-full"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                </div>
-                <p class="text-base md:text-lg mt-4">
-                    Charlotte brought a dataset with people and companies mixed together. Here’s how we explored a way to tell them apart.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Program Details Section -->
-    <section id="info" class="py-10 md:py-16 bg-white relative">
-        <div class="lily-pad lily-pad-2"></div>
-
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-center">
-                <span class="section-title">Pick your bundle</span>
-            </h2>
-
-            <div class="max-w-3xl mx-auto text-center mb-10 md:mb-12">
-                <p class="text-base md:text-lg">
-                    Each session is 1 hour, online, in English, Dutch or Slovak.
-                    Not sure how many you need? <a href="mailto:ada@datafrosch.fun" style="color: var(--primary-color); text-decoration: underline;">Get in touch</a> and we'll figure it out together.
-                </p>
-                <p class="text-base md:text-lg mt-6">
-                    <b>Want to talk first?</b> Email me at <a href="mailto:ada@datafrosch.fun" style="color: var(--primary-color); text-decoration: underline;">ada@datafrosch.fun</a> with what you’re working on, and we’ll discuss what would help.
-                </p>
-                <p class="text-base md:text-lg mt-2">
-                    <b>Ready to get started?</b> Choose a bundle below. After payment, I’ll email you to arrange our first session.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                <!-- 1 call -->
-                <div class="course-card text-center flex flex-col">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">1 Call</h3>
-                    </div>
-                    <div class="p-4 md:p-6 flex flex-col flex-grow">
-                        <p class="text-3xl font-bold text-primary-color mb-1">€180</p>
-                        <p class="text-xs text-gray-600 mb-4">€180 / call</p>
-                        <p class="text-sm md:text-base mb-6 flex-grow">A focused single session — perfect for unblocking a specific problem.</p>
-                        <a href="https://buy.stripe.com/dRmcN64q1bcO00M8xP2go0a" class="cta-button bounce-hover mt-auto">Choose 1 session</a>
-                    </div>
-                </div>
-
-                <!-- 2 calls -->
-                <div class="course-card text-center flex flex-col">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">2 Calls</h3>
-                    </div>
-                    <div class="p-4 md:p-6 flex flex-col flex-grow">
-                        <p class="text-3xl font-bold text-primary-color mb-1">€340</p>
-                        <p class="text-xs text-gray-600 mb-4">€170 / call</p>
-                        <p class="text-sm md:text-base mb-6 flex-grow">Tackle a problem and follow up once you've put the advice into practice.</p>
-                        <a href="https://buy.stripe.com/00w8wQaOpa8K4h28xP2go0b" class="cta-button bounce-hover mt-auto">Choose 2 sessions</a>
-                    </div>
-                </div>
-
-                <!-- 3 calls -->
-                <div class="course-card text-center flex flex-col">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">3 Calls</h3>
-                    </div>
-                    <div class="p-4 md:p-6 flex flex-col flex-grow">
-                        <p class="text-3xl font-bold text-primary-color mb-1">€500</p>
-                        <p class="text-xs text-gray-600 mb-4">€167 / call</p>
-                        <p class="text-sm md:text-base mb-6 flex-grow">Enough room to take a small project from idea to a finished story.</p>
-                        <a href="https://buy.stripe.com/dRm00kbSt3KmcNy5lD2go0d" class="cta-button bounce-hover mt-auto">Choose 3 sessions</a>
-                    </div>
-                </div>
-
-                <!-- 4 calls -->
-                <div class="course-card text-center flex flex-col">
-                    <div class="card-header">
-                        <h3 class="text-lg md:text-xl font-bold">4 Calls</h3>
-                    </div>
-                    <div class="p-4 md:p-6 flex flex-col flex-grow">
-                        <p class="text-3xl font-bold text-primary-color mb-1">€640</p>
-                        <p class="text-xs text-gray-600 mb-4">€160 / call · best value</p>
-                        <p class="text-sm md:text-base mb-6 flex-grow">Full guidance through a complete data story, start to finish.</p>
-                        <a href="https://buy.stripe.com/00w9AU8Gh80C28UbK12go0c" class="cta-button bounce-hover mt-auto">Choose 4 sessions</a>
-                    </div>
+        <section id="author" class="py-12 md:py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center"><span class="section-title">Meet the mentors</span></h2>
+                <div id="topics" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <article class="course-card static-card p-6 text-center">
+                        <img src="img/team/jonathan-stoneman-cutout.png?v=fc9b1295" alt="" width="128" height="128" class="mentor-portrait mx-auto rounded-full bg-green-50 mb-4">
+                        <h3 class="text-xl font-bold">Jonathan Stoneman</h3>
+                        <p class="font-bold mt-2">Getting started with data</p>
+                        <p class="mt-3">If you’re new to data journalism, Jonathan can help you find useful data, make sense of a messy spreadsheet or make your first map. He’s a former BBC journalist and now trains journalists in data skills.</p>
+                        <p class="mt-4"><a class="underline" href="/team.html#jonathan">More about Jonathan</a></p>
+                    </article>
+                    <article class="course-card static-card p-6 text-center">
+                        <img src="img/team/ada-homolova-cutout.png?v=35efdffb" alt="" width="128" height="128" class="mentor-portrait mx-auto rounded-full bg-green-50 mb-4">
+                        <h3 class="text-xl font-bold">Ada Homolova</h3>
+                        <p class="font-bold mt-2">AI workflows for reporting</p>
+                        <p class="mt-3">Ada can help you build and check an AI workflow for a reporting task, whether you’re pulling information from documents or using an AI tool to write code.</p>
+                        <p class="mt-3">Sessions in English, Dutch or Slovak.</p>
+                        <p class="mt-4"><a class="underline" href="/team.html#ada">More about Ada</a></p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <div class="max-w-3xl mx-auto text-center mt-10">
-                <p class="text-xs md:text-sm mb-2 text-gray-600">If the price is too high for you, get in touch at <a href="mailto:ada@datafrosch.fun">ada@datafrosch.fun</a> and we'll try to accommodate your situation.</p>
-                <p class="text-xs md:text-sm text-gray-600"><a href="/mentorship-terms.html">Terms and conditions apply</a></p>
+        <section id="overview" class="py-10 md:py-16 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6"><span class="section-title">How it works</span></h2>
+                <p class="max-w-2xl mx-auto text-base md:text-lg mb-8">You’ll work on your own questions or project, with personal guidance from the same mentor throughout.</p>
+                <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <li class="bg-green-50 rounded-lg p-5">
+                        <h3 class="text-lg font-bold mb-2">1. Tell us what you need</h3>
+                        <p>Tell us where you’d like a hand. Choose a mentor or ask Ada to help you decide.</p>
+                    </li>
+                    <li class="bg-green-50 rounded-lg p-5">
+                        <h3 class="text-lg font-bold mb-2">2. Agree on a plan</h3>
+                        <p>Your mentor will help you decide where to start, how many sessions to book and when to meet.</p>
+                    </li>
+                    <li class="bg-green-50 rounded-lg p-5">
+                        <h3 class="text-lg font-bold mb-2">3. Book with your mentor</h3>
+                        <p>Once you’ve agreed on a plan, your mentor will send you a payment link. All sessions in your bundle are with that mentor.</p>
+                    </li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonial-section py-10 md:py-16 relative">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 text-center">
-                <span class="section-title">Testimonials</span>
-            </h2>
+        <section id="info" class="py-10 md:py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6"><span class="section-title">Session prices</span></h2>
+                <p class="max-w-2xl mx-auto text-base md:text-lg mb-8">Sessions are one hour, online. Prices are the same for both mentors. A single session is fine, and you don’t have to choose a bundle before getting in touch.</p>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="bg-white rounded-lg shadow p-5">
+                        <dt class="text-lg font-bold">1 session</dt>
+                        <dd class="text-2xl font-bold">€180</dd>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-5 border-2 border-green-800">
+                        <dt class="text-lg font-bold">2 sessions</dt>
+                        <dd class="text-2xl font-bold">€340</dd>
+                        <dd class="text-sm font-bold text-green-800 mt-2">Recommended if you’re unsure</dd>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-5">
+                        <dt class="text-lg font-bold">3 sessions</dt>
+                        <dd class="text-2xl font-bold">€500</dd>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-5">
+                        <dt class="text-lg font-bold">4 sessions</dt>
+                        <dd class="text-2xl font-bold">€640</dd>
+                    </div>
+                </dl>
+                <p class="max-w-2xl mx-auto mt-6">With two sessions you can work through the problem together, try things on your own, then come back with questions.</p>
+                <p class="text-sm mt-4">If cost is a barrier, mention it when you get in touch. <a class="underline" href="/mentorship-terms.html">Mentorship terms</a></p>
+            </div>
+        </section>
 
-            <div id="testimonials-carousel" class="testimonial-carousel max-w-3xl mx-auto">
-                <div class="testimonial-slide active">
-                    <p class="testimonial-quote">
-                        “The data journalism mentorship with Ada is truly brilliant! Her guidance didn’t just open up a door to a new skill set, it improved my way of reporting and transformed my approach to stories.”
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <img src="img/sarah_e.jpg" alt="Sarah Emler - Reporter at ORF (Austria)">
+        <section id="testimonials" class="testimonial-section py-10 md:py-16 relative">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center"><span class="section-title">What mentees say</span></h2>
+                <div id="testimonials-carousel" class="testimonial-carousel max-w-3xl mx-auto">
+                    <div class="testimonial-slide active">
+                        <p class="testimonial-quote">“The data journalism mentorship with Ada is truly brilliant! Her guidance didn’t just open up a door to a new skill set, it improved my way of reporting and transformed my approach to stories.”</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar"><img src="img/sarah_e.jpg" alt="" loading="lazy"></div>
+                            <div><p class="font-medium text-sm">Sarah Emler</p><p class="text-xs opacity-75">Reporter at ORF (Austria)</p></div>
                         </div>
-                        <div>
-                            <p class="font-medium text-sm">Sarah Emler</p>
-                            <p class="text-xs opacity-75">Reporter at ORF (Austria)</p>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p class="testimonial-quote">“Ada was the ideal mentor — always available, responsive to our needs and deeply attuned to the dynamics of our project. She moulded our investigation more than anyone else, and has fundamentally reshaped my long-term approach to journalism.”</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar"><img src="img/james.jpg" alt="" loading="lazy"></div>
+                            <div><p class="font-medium text-sm"><a href="https://jamesimam.com/">James Imam</a></p><p class="text-xs opacity-75">Freelance investigative reporter</p></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p class="testimonial-quote">“Ada's bright personality together with her encouraging teaching style put a smile on my face at every session. I learned to work with my data, create datasets, learned to cross-reference and realized that Python is just a language, and not a monster preying on me.”</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar"><img src="img/charlotte.jpg" alt="" loading="lazy"></div>
+                            <div><p class="font-medium text-sm">Charlotte Wirth</p><p class="text-xs opacity-75">Freelance investigative reporter</p></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p class="testimonial-quote">“In mentoring sessions, Adriana shares her vast experience of all matters data and visualisations, and always finds the time to send resources and ideas to accompany one's research.”</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar"><img src="img/sarah.jpg" alt="" loading="lazy"></div>
+                            <div><p class="font-medium text-sm">Sarah Pilz</p><p class="text-xs opacity-75">Freelance journalist</p></div>
                         </div>
                     </div>
                 </div>
-                <div class="testimonial-slide">
-                    <p class="testimonial-quote">
-                        “Ada was the ideal mentor — always available, responsive to our needs and deeply attuned to the dynamics of our project. She moulded our investigation more than anyone else, and has fundamentally reshaped my long-term approach to journalism.”
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <img src="img/james.jpg" alt="James Imam - Freelance investigative reporter">
-                        </div>
-                        <div>
-                            <p class="font-medium text-sm"><a href="https://jamesimam.com/" target="_blank">James Imam</a></p>
-                            <p class="text-xs opacity-75">Freelance investigative reporter</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-slide">
-                    <p class="testimonial-quote">
-                        “Ada's bright personality together with her encouraging teaching style put a smile on my face at every session. I learned to work with my data, create datasets, learned to cross-reference and realized that Python is just a language, and not a monster preying on me.”
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <img src="img/charlotte.jpg" alt="Charlotte Wirth - Freelance investigative reporter">
-                        </div>
-                        <div>
-                            <p class="font-medium text-sm">Charlotte Wirth</p>
-                            <p class="text-xs opacity-75">Freelance investigative reporter</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-slide">
-                    <p class="testimonial-quote">
-                        “In mentoring sessions, Adriana shares her vast experience of all matters data and visualisations, and always finds the time to send resources and ideas to accompany one's research.”
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <img src="img/sarah.jpg" alt="Sarah Pilz - Freelance journalist">
-                        </div>
-                        <div>
-                            <p class="font-medium text-sm">Sarah Pilz</p>
-                            <p class="text-xs opacity-75">Freelance Journalist</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="testimonial-dots" aria-hidden="true"></div>
             </div>
-            <div class="testimonial-dots" aria-hidden="true"></div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Closing CTA Section -->
-    <section class="py-10 md:py-16 relative">
-        <div class="container mx-auto px-4 text-center">
-            <p class="text-base md:text-lg mb-6">Ready to make data work for you?</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="mailto:ada@datafrosch.fun" class="cta-button bounce-hover">Get in touch</a>
-                <a href="#info" class="inline-block bg-gray-600 text-white font-bold px-6 py-3 rounded-full hover:bg-gray-700 transition">See the bundles</a>
+        <section id="enquiry" class="py-10 md:py-16 bg-white" aria-labelledby="enquiry-title">
+            <div class="max-w-xl mx-auto px-4">
+                <h2 id="enquiry-title" class="text-2xl md:text-3xl font-bold mb-4"><span class="section-title">Ask about mentoring</span></h2>
+                <p class="mb-6">A few lines are enough to get started. No payment or commitment now.</p>
+                <form id="mentoring-enquiry" class="space-y-4" aria-describedby="enquiry-delivery" hidden>
+                    <div>
+                        <label class="block font-bold mb-1" for="enquiry-name">Name</label>
+                        <input class="enquiry-field" id="enquiry-name" name="name" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1" for="enquiry-email">Email</label>
+                        <input class="enquiry-field" id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1" for="enquiry-mentor">Who would you like to work with?</label>
+                        <select class="enquiry-field" id="enquiry-mentor" name="mentor">
+                            <option value="unsure">Not sure yet</option>
+                            <option value="jonathan">Jonathan Stoneman</option>
+                            <option value="ada">Ada Homolova</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1" for="enquiry-project">What are you working on, and where would you like a hand?</label>
+                        <p class="text-sm text-gray-600 mb-2" id="enquiry-project-hint">A general description is fine. Please leave out confidential information.</p>
+                        <textarea class="enquiry-field" id="enquiry-project" name="project" rows="4" maxlength="600" aria-describedby="enquiry-project-hint" required></textarea>
+                    </div>
+                    <p id="enquiry-delivery" class="text-sm text-gray-700">This opens a draft to the mentor you choose. If you’re not sure, it goes to Ada. Send the draft from your email app.</p>
+                    <button class="cta-button mentorship-button" type="submit">Open email draft</button>
+                    <p class="text-sm text-gray-700" id="enquiry-status" role="status"></p>
+                </form>
+                <p class="text-sm mt-4">You can also <a id="email-ada" class="underline" href="mailto:ada@datafrosch.fun">email Ada</a> or <a id="email-jonathan" class="underline" href="mailto:jonathan.stoneman@gmail.com">email Jonathan</a> directly.</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Author Section -->
-    <section id="author" class="author-section py-10 md:py-16 relative">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 text-center">
-                <span class="section-title">Your mentor 🐸</span>
-            </h2>
-            
-            <div class="max-w-3xl mx-auto">
-                <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
-                    <div class="rounded-full overflow-hidden flex-shrink-0 author-avatar">
-                        <img src="img/ada.jpg" alt="Ada Homolova - Data Journalist & Educator" class="w-full h-full object-cover" />
+        <section id="session-video" class="py-10 md:py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8"><span class="section-title">See a session with Ada</span></h2>
+                <div class="max-w-3xl mx-auto">
+                    <div id="mentorship-video-frame" class="video-container rounded-lg shadow-md">
+                        <iframe src="https://www.youtube-nocookie.com/embed/lU49a7XbxFA"
+                            title="Mentoring session: exploring a dataset that mixes people and companies"
+                            class="absolute inset-0 w-full h-full" loading="lazy"
+                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
-                    
-                    <div class="text-center md:text-left">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1 md:mb-2">Ada Homolova</h3>
-                        <p class="opacity-75 mb-4 md:mb-6 text-sm md:text-base">Professional frosch</p>
-                        
-                        <p class="mb-3 md:mb-4 text-sm md:text-base">
-                            Hi! I'm Ada, a freelance <b>data &amp; investigative journalist and teacher</b>.
-                            Over more than 10 years I've made a lot of stories with small and big datasets, and I'm here to share what I learned along the way.
-                        </p>
-
-                        <p class="mb-3 md:mb-4 text-sm md:text-base">
-                            I've always loved helping other journalists get comfortable with data, because I believe <b>these skills should be for everyone</b>.
-                            I've taught at conferences like Dataharvest and NICAR, given guest lectures in the Master's program in Gothenburg, and mentored journalists 1:1 through programs like IJ4EU.
-                        </p>
-                        <p class="text-sm md:text-base">
-                            I founded Data Frosch by accident, because I bought a frog hat last winter. 🐸
-                        </p>
-
-                    </div>
+                    <p class="text-base md:text-lg mt-4">Charlotte brought a dataset with people and companies mixed together. Here’s how we explored a way to tell them apart.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-10 md:py-16 bg-white relative">
-        <div class="lily-pad lily-pad-2"></div>
-        
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8">
-                <span class="section-title">See my work</span>
-            </h2>
-            <p class="text-base md:text-xl mb-6 md:mb-8 max-w-2xl mx-auto">
-                Curious about my background and previous data journalism projects?
-            </p>
-            <a href="https://homolova.sk/projects/" target="_blank" class="cta-button bounce-hover mb-6">
-                View Portfolio →
-            </a>
-            
-            <div class="flex justify-center items-center space-x-6 mt-6">
-                <p class="text-sm text-gray-600">Follow my work:</p>
-                <a href="https://www.youtube.com/@datafrosch" class="text-gray-600 hover:text-primary-color transition" target="_blank">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
-                </a>
-                <a href="https://www.instagram.com/datafrosch/" class="text-gray-600 hover:text-primary-color transition" target="_blank">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                </a>
-            </div>
+        <div class="py-10 text-center">
+            <a href="#enquiry" class="cta-button mentorship-button">Ask about mentoring</a>
         </div>
-    </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer py-6 md:py-8">
         <div class="container mx-auto px-4">
             <div class="flex flex-col items-center md:flex-row md:justify-between md:items-start">
-                <div class="mb-6 md:mb-0 text-center md:text-left">
-                    <div class="flex items-center justify-center md:justify-start">
-                        <div class="logo-container mr-3" style="width: 40px; height: 40px;">
-                            <img src="img/logo.png" alt="Data Frosch logo">
-                        </div>
-                        <div>
-                            <h3 class="text-base md:text-lg font-bold text-white">Data Frosch</h3>
-                            <p class="text-xs text-gray-300">datafrosch.fun</p>
-                        </div>
-                    </div>
+                <div class="mb-6 md:mb-0 flex items-center">
+                    <div class="logo-container mr-3" style="width: 40px; height: 40px;"><img src="img/logo.png" alt=""></div>
+                    <div><h3 class="text-base md:text-lg font-bold text-white">Data Frosch</h3><p class="text-xs text-gray-300">datafrosch.fun</p></div>
                 </div>
-                
                 <div class="grid grid-cols-3 gap-5 md:gap-8 mb-6 md:mb-0 text-center md:text-left">
                     <div>
                         <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Quick Links</h4>
                         <ul class="space-y-1 md:space-y-2 text-xs md:text-sm">
-                            <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
-                            <li><a href="#overview" class="text-gray-400 hover:text-white">How it works</a></li>
-                            <li><a href="#info" class="text-gray-400 hover:text-white">Bundles</a></li>
+                            <li><a href="/index.html" class="text-gray-400 hover:text-white">Home</a></li>
                         </ul>
                     </div>
-                    
                     <div>
-                        <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Program</h4>
+                        <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Mentoring</h4>
                         <ul class="space-y-1 md:space-y-2 text-xs md:text-sm">
-                            <li><a href="#topics" class="text-gray-400 hover:text-white">Topics</a></li>
+                            <li><a href="#author" class="text-gray-400 hover:text-white">Mentors</a></li>
+                            <li><a href="#info" class="text-gray-400 hover:text-white">Prices</a></li>
                             <li><a href="#testimonials" class="text-gray-400 hover:text-white">Testimonials</a></li>
                         </ul>
                     </div>
-                    
                     <div>
                         <h4 class="font-medium mb-2 text-xs md:text-sm text-gray-300">Contact</h4>
                         <ul class="space-y-1 md:space-y-2 text-xs md:text-sm">
-                            <li><a href="mailto:ada@datafrosch.fun" class="text-gray-400 hover:text-white">Email</a></li>
+                            <li><a href="#enquiry" class="text-gray-400 hover:text-white">Ask about mentoring</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            
             <div class="pt-6 mt-6 border-t border-gray-700 text-center text-xs md:text-sm text-gray-400">
                 <p>CC BY-SA 4.0</p>
                 <p class="mt-2">Made with 💚 and 🐸</p>
@@ -485,8 +267,7 @@
             </div>
         </div>
     </footer>
-
-<script src="js/taglines.js"></script>
-<script src="js/testimonials.js"></script>
+    <script src="js/testimonials.js"></script>
+    <script src="js/mentorship-enquiry.js"></script>
 </body>
 </html>
